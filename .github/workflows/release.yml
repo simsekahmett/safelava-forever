@@ -1,0 +1,39 @@
+# Packages the addon and uploads it to CurseForge (project 1869725) when a
+# version tag is pushed, e.g.:  git tag v1.0.0 && git push origin v1.0.0
+# Tags with "alpha" or "beta" in them are uploaded as alpha/beta files.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write # lets the packager create the GitHub release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history and tags, for the version and changelog
+
+      # Pinned: v2.7.0 maps Interface 16001 to the WoW Forever game version
+      # (1.60.1) on CurseForge; older packager tags treat it as retail.
+      - name: Package and upload
+        uses: BigWigsMods/packager@v2.7.0
+        with:
+          # A manual run (workflow_dispatch) only builds the zip, no upload.
+          args: ${{ github.event_name == 'workflow_dispatch' && '-d' || '' }}
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_TOKEN }}
+          GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Keep the zip as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SafeLava
+          path: .release/*.zip

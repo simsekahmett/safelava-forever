@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: SafeLava
+## Notes: Lava damage timer bar - jump right before the green tick to avoid lava damage.
+## Author: Ahmet Burhan Simsek
+## Version: @project-version@
+## IconTexture: Interface\AddOns\SafeLava\Media\logo
+## SavedVariables: SafeLavaDB
+## X-Curse-Project-ID: 1869725
+
+SafeLava.lua

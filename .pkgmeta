@@ -1,0 +1,8 @@
+package-as: SafeLava
+
+enable-nolib-creation: no
+
+ignore:
+  - assets
+  - README.md
+  - .github
